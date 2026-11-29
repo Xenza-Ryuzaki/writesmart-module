@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -57,7 +58,7 @@ var ph=function(x){return '<span class="ph">'+x+'</span>'};
 /* ===== ISI LINK DI SINI (di dalam tanda kutip). Kosong = tampil penanda kuning ===== */
 var F={ch1:"",ch2:"",ch3:"",ch4:"",ch5:"",final:"",ailog:""}; /* link Google Forms */
 var D={ch1:"",ch2:"",ch3:"",ch4:"",ch5:""}; /* link Google Docs, berakhiran /copy */
-var PDF={ch1:"",ch2:"",ch3:"",ch4:"",ch5:""}; /* link PDF Plan B (Drive) */
+var PDF={ch1:"https://drive.google.com/file/d/1jzxX4JKpiQWVnLIR8F6wcG4tSp4Y8gqk/view?usp=sharing",ch2:"",ch3:"",ch4:"",ch5:""}; /* link PDF Plan B (Drive) */
 var COACH=""; /* link Socratic Coach (Gemini Gem), isi hanya jika sudah jadi */
 /* ============================================================================== */
 var lk=function(u,t,f){return u?'<a href="'+u+'" target="_blank" rel="noopener">'+t+'</a>':ph(f)};
@@ -104,6 +105,7 @@ assessment:function(){return '<h1>Assessment &amp; Rubrics</h1><div class="wrap"
 credits:function(){return '<h1>Resources &amp; Credits</h1><div class="wrap"><table><tr><th>Material</th><th>Creator / source</th><th>Link</th><th>Licence</th></tr><tr><td>Ch 1 video: How to learn English fast</td><td>DASA Daily English</td><td><a href="https://youtu.be/Nj97sKnitKM" target="_blank" rel="noopener">YouTube</a></td><td>Standard YouTube License (embedded)</td></tr><tr><td>Ch 2 video: How to Write a Strong Thesis Statement</td><td>Scribbr</td><td><a href="https://youtu.be/WjDhFVfP8f0" target="_blank" rel="noopener">YouTube</a></td><td>Standard YouTube License (embedded)</td></tr><tr><td>Ch 3 videos: Writing Transitions (Addition; Cause and Effect)</td><td>Adam Benn</td><td><a href="https://www.youtube.com/watch?v=IsDR3XEv50E" target="_blank" rel="noopener">Addition</a> · <a href="https://www.youtube.com/watch?v=vL05g8eW10s" target="_blank" rel="noopener">Cause and Effect</a></td><td>Standard YouTube License (embedded)</td></tr><tr><td>Ch 4 video: How-to Peer Feedback 3</td><td>University of Amsterdam</td><td><a href="https://youtu.be/wqhg34mGvh4" target="_blank" rel="noopener">YouTube</a></td><td>Standard YouTube License (embedded)</td></tr><tr><td>Images and icons</td><td>'+ph("Source")+'</td><td>'+ph("Link")+'</td><td>'+ph("Licence")+'</td></tr><tr><td>AI tools</td><td>Gemini, Claude, Grammarly</td><td></td><td>Checking only</td></tr><tr><td>Model texts</td><td>Group 6 (model essay drafted with AI assistance, checked by the group)</td><td></td><td>'+ph("e.g., CC BY-NC-SA 4.0")+'</td></tr></table></div><h2>Plan B PDFs</h2><p>One PDF per chapter: '+[1,2,3,4,5].map(function(i){return lk(PDF["ch"+i],"Chapter "+i,"Chapter "+i+" PDF")}).join(" · ")+'</p>'},
 team:function(){return '<h1>Our Team</h1><p class="meta">Group 6 · WriteSmart Team</p><div class="card"><b>Mochamad Rhiziq Alfahri</b> (24120006)<br>Project Leader &amp; Content Coordinator</div><div class="card"><b>Reyna Cello Hariyadi</b> (24120029)<br>Media &amp; Tech Specialist</div><div class="card"><b>Septi Liana Sari</b> (24120054)<br>Quality Reviewer &amp; Evaluator</div>'}
 };
+ 
 C.final={q:[
 ["What is the main purpose of a topic sentence?",["To present a concluding thought","To state the main idea and controlling opinion","To give statistics","To list transition words"],1,"The topic sentence introduces the main idea and sets the direction."],
 ["Which best supports “Social media enhances collaborative learning”?",["Social media can be addictive.","Students can form online study groups to share notes.","Many schools ban phones.","Video games are popular."],1,"Study groups directly support collaborative learning."],
@@ -122,3 +124,6 @@ function go(){var h=location.hash.slice(1)||"home";if(!V[h]&&!C[h])h="home";docu
 document.addEventListener("click",function(e){var b=e.target.closest(".q button");if(!b)return;var q=b.closest(".q"),box=q.closest(".card"),d=C[box.dataset.k].q[+q.dataset.i];if(q.dataset.done)return;q.dataset.done=1;var j=+b.dataset.j;q.querySelectorAll("button").forEach(function(x,i){x.disabled=true;if(i==d[2])x.classList.add("ok")});if(j!=d[2])b.classList.add("no");else box.dataset.s=(+box.dataset.s||0)+1;q.querySelector(".fb").textContent=(j==d[2]?"Correct! ":"Not quite. ")+d[3];if(box.querySelectorAll("[data-done]").length==d.length||box.querySelectorAll("[data-done]").length==box.querySelectorAll(".q").length)box.querySelector(".sc").textContent="Score: "+(box.dataset.s||0)+" / "+box.querySelectorAll(".q").length});
 window.addEventListener("hashchange",go);go();
 </script></body></html>
+ 
+
+
